@@ -1,0 +1,399 @@
+/* ===== Variáveis de cor ===== */
+:root {
+  --fundo: #f1f4f3;
+  --papel: #ffffff;
+  --tinta: #1e2a2f;
+  --tinta-suave: #5b6b72;
+  --linha: #d5dddb;
+  --acento: #12665f;
+  --acento-escuro: #0c4a45;
+  --erro: #b3261e;
+  --erro-fundo: #fdeceb;
+  --sucesso: #1b6b3a;
+  --sucesso-fundo: #e6f4ea;
+}
+
+/* ===== Base ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* ===== Topo ===== */
+.topo {
+  background: var(--acento);
+  color: #ffffff;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.topo h1 {
+  font-size: 1.8rem;
+}
+
+.topo p {
+  margin: 6px 0 0;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ===== Mensagens (aparecem fixas no topo da tela) ===== */
+.mensagem {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: calc(100% - 32px);
+  max-width: 520px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.mensagem[hidden] {
+  display: none;
+}
+
+.mensagem.sucesso {
+  background: var(--sucesso-fundo);
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+.mensagem.erro {
+  background: var(--erro-fundo);
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+/* ===== Indicadores ===== */
+.indicadores {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.indicador {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.indicador-rotulo {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+}
+
+.indicador-valor {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.indicador-detalhe {
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.indicador.destaque {
+  background: var(--acento-escuro);
+  border-color: var(--acento-escuro);
+  color: #ffffff;
+}
+
+.indicador.destaque .indicador-rotulo,
+.indicador.destaque .indicador-detalhe {
+  color: #cfe7e4;
+}
+
+.indicador.destaque .indicador-valor {
+  font-size: 2.2rem;
+}
+
+/* ===== Painéis ===== */
+.painel {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.painel > h2 {
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+.painel-corpo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* ===== Formulários ===== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: #f8faf9;
+  align-self: start;
+}
+
+.formulario h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #aab7b4;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--tinta);
+  font: inherit;
+}
+
+.lista label {
+  display: block;
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.lista input,
+.lista select {
+  max-width: 320px;
+}
+
+:focus-visible {
+  outline: 3px solid #5aa9a2;
+  outline-offset: 1px;
+}
+
+/* ===== Botões ===== */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.botao {
+  padding: 9px 14px;
+  border: 1px solid var(--acento);
+  border-radius: 6px;
+  background: var(--acento);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--acento-escuro);
+}
+
+.botao-secundario {
+  background: #ffffff;
+  color: var(--acento);
+}
+
+.botao-secundario:hover {
+  background: #e8f2f1;
+}
+
+.botao-perigo {
+  background: #ffffff;
+  color: var(--erro);
+  border-color: var(--erro);
+}
+
+.botao-perigo:hover {
+  background: var(--erro-fundo);
+}
+
+.botao-pequeno {
+  padding: 5px 10px;
+  font-size: 0.875rem;
+}
+
+/* ===== Tabelas ===== */
+.tabela-area {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--linha);
+  vertical-align: middle;
+}
+
+th {
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  border-bottom: 2px solid var(--linha);
+}
+
+td {
+  overflow-wrap: anywhere;
+}
+
+td.acoes {
+  white-space: nowrap;
+}
+
+td.acoes .botao + .botao {
+  margin-left: 6px;
+}
+
+.vazio {
+  margin: 14px 0 0;
+  padding: 16px;
+  border: 1px dashed var(--linha);
+  border-radius: 6px;
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.vazio[hidden] {
+  display: none;
+}
+
+/* ===== Status ===== */
+select.status {
+  width: auto;
+  min-width: 140px;
+  font-weight: 600;
+}
+
+select.status-pendente {
+  background: #fff4d6;
+  border-color: #c99a1a;
+  color: #6b4e00;
+}
+
+select.status-em-andamento {
+  background: #e1edfb;
+  border-color: #3b79c4;
+  color: #174a85;
+}
+
+select.status-concluido {
+  background: var(--sucesso-fundo);
+  border-color: var(--sucesso);
+  color: var(--sucesso);
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+  text-align: center;
+  padding: 16px;
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+/* ===== Telas médias e grandes ===== */
+@media (min-width: 700px) {
+  .indicadores {
+    grid-template-columns: 1fr 1fr 2fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .painel-corpo {
+    grid-template-columns: 300px 1fr;
+  }
+}
+
+/* ===== Celular: cada linha da tabela vira um cartão ===== */
+@media (max-width: 699px) {
+  thead {
+    display: none;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  tr {
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #edf1f0;
+    text-align: right;
+  }
+
+  td:last-child {
+    border-bottom: none;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--tinta-suave);
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  td.acoes {
+    white-space: normal;
+    justify-content: flex-end;
+  }
+
+  td.acoes::before {
+    display: none;
+  }
+}

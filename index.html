@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini CRM — Clientes e Serviços</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <h1>Mini CRM</h1>
+    <p>Clientes e serviços em um só lugar. Os dados ficam salvos neste navegador.</p>
+  </header>
+
+  <!-- Caixa de mensagens (sucesso e erro). O JavaScript preenche e mostra/esconde. -->
+  <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+  <main>
+
+    <!-- Indicadores -->
+    <section class="indicadores" aria-label="Resumo">
+      <div class="indicador">
+        <span class="indicador-rotulo">Clientes</span>
+        <span class="indicador-valor" id="total-clientes">0</span>
+      </div>
+      <div class="indicador">
+        <span class="indicador-rotulo">Serviços</span>
+        <span class="indicador-valor" id="total-servicos">0</span>
+      </div>
+      <div class="indicador destaque">
+        <span class="indicador-rotulo">Faturamento (serviços concluídos)</span>
+        <span class="indicador-valor" id="faturamento">R$ 0,00</span>
+        <span class="indicador-detalhe" id="faturamento-detalhe">0 serviços concluídos</span>
+      </div>
+    </section>
+
+    <!-- Clientes -->
+    <section class="painel" aria-labelledby="titulo-clientes">
+      <h2 id="titulo-clientes">Clientes</h2>
+
+      <div class="painel-corpo">
+
+        <form id="form-cliente" class="formulario" novalidate>
+          <h3 id="titulo-form-cliente">Novo cliente</h3>
+
+          <label for="cliente-nome">Nome</label>
+          <input type="text" id="cliente-nome" maxlength="80" autocomplete="off">
+
+          <label for="cliente-telefone">Telefone (com DDD)</label>
+          <input type="tel" id="cliente-telefone" maxlength="20" placeholder="(85) 98765-4321" autocomplete="off">
+
+          <label for="cliente-email">E-mail</label>
+          <input type="email" id="cliente-email" maxlength="100" placeholder="nome@exemplo.com" autocomplete="off">
+
+          <div class="botoes">
+            <button type="submit" id="botao-salvar-cliente" class="botao">Cadastrar cliente</button>
+            <button type="button" id="botao-cancelar-edicao" class="botao botao-secundario" hidden>Cancelar edição</button>
+          </div>
+        </form>
+
+        <div class="lista">
+          <label for="busca-cliente">Pesquisar por nome</label>
+          <input type="search" id="busca-cliente" placeholder="Digite parte do nome" autocomplete="off">
+
+          <div class="tabela-area">
+            <table id="tabela-clientes">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Telefone</th>
+                  <th>E-mail</th>
+                  <th>Serviços</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-clientes"></tbody>
+            </table>
+          </div>
+          <p id="clientes-vazio" class="vazio" hidden></p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="painel" aria-labelledby="titulo-servicos">
+      <h2 id="titulo-servicos">Serviços</h2>
+
+      <div class="painel-corpo">
+
+        <form id="form-servico" class="formulario" novalidate>
+          <h3>Novo serviço</h3>
+
+          <label for="servico-cliente">Cliente</label>
+          <select id="servico-cliente"></select>
+
+          <label for="servico-descricao">Descrição</label>
+          <input type="text" id="servico-descricao" maxlength="200" autocomplete="off">
+
+          <label for="servico-valor">Valor (R$)</label>
+          <input type="number" id="servico-valor" min="0" step="0.01" placeholder="0,00">
+
+          <label for="servico-status">Status</label>
+          <select id="servico-status">
+            <option value="pendente">Pendente</option>
+            <option value="em-andamento">Em andamento</option>
+            <option value="concluido">Concluído</option>
+          </select>
+
+          <div class="botoes">
+            <button type="submit" class="botao">Registrar serviço</button>
+          </div>
+        </form>
+
+        <div class="lista">
+          <label for="filtro-status">Filtrar por status</label>
+          <select id="filtro-status">
+            <option value="todos">Todos</option>
+            <option value="pendente">Pendente</option>
+            <option value="em-andamento">Em andamento</option>
+            <option value="concluido">Concluído</option>
+          </select>
+
+          <div class="tabela-area">
+            <table id="tabela-servicos">
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Descrição</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-servicos"></tbody>
+            </table>
+          </div>
+          <p id="servicos-vazio" class="vazio" hidden></p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    Mini CRM — projeto acadêmico em HTML, CSS e JavaScript puro.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
